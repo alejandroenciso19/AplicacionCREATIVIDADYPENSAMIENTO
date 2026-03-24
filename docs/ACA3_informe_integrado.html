@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ACA 3 — Informe Integrado</title>
+    <style>
+      :root { color-scheme: light; }
+      body { font-family: Arial, Helvetica, sans-serif; line-height: 1.35; margin: 24px; }
+      h1, h2 { margin: 0 0 8px; }
+      h1 { font-size: 22px; }
+      h2 { font-size: 16px; margin-top: 18px; }
+      p { margin: 0 0 10px; }
+      ul { margin: 0 0 10px 18px; padding: 0; }
+      li { margin: 2px 0; }
+      .muted { color: #444; }
+      .box { border: 1px solid #ccc; padding: 10px 12px; margin: 10px 0; }
+      table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+      th, td { border: 1px solid #ccc; padding: 8px; vertical-align: top; }
+      th { background: #f3f3f3; text-align: left; }
+      .imgph { border: 1px dashed #888; height: 180px; display: flex; align-items: center; justify-content: center; margin: 8px 0; }
+      .small { font-size: 12px; }
+      @media print {
+        body { margin: 12mm; }
+        a { color: inherit; text-decoration: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ACA 3 — Informe Integrado</h1>
+    <p class="muted small">Archivo único para imprimir a PDF (desde el navegador: Ctrl+P → Guardar como PDF).</p>
+
+    <h2>1) Portada</h2>
+    <div class="box">
+      <p><strong>Nombre del proyecto:</strong> ControlGastos — Sistema Web de Control de Gastos Personales</p>
+      <p><strong>Integrantes:</strong> (Nombre — Código)</p>
+      <p><strong>Fecha de entrega:</strong> (dd/mm/aaaa)</p>
+      <p><strong>Docente:</strong> (Nombre)</p>
+      <p><strong>Curso:</strong> Creatividad y Pensamiento Innovador (Escuela de Ingenierías)</p>
+    </div>
+
+    <h2>2) Resumen ejecutivo (máx. 200 palabras)</h2>
+    <p>
+      Este proyecto propone un sistema web para registrar y analizar ingresos y gastos personales en jóvenes trabajadores y
+      estudiantes, quienes suelen presentar desorden financiero por falta de herramientas simples de seguimiento. La solución
+      permite crear una cuenta, iniciar sesión y registrar movimientos (ingresos y gastos) con fecha, monto, descripción y
+      categorías, almacenando los datos en una base de datos relacional. El sistema calcula automáticamente totales y ahorro, y
+      muestra un panel con gráfica y tabla resumen para apoyar la toma de decisiones. Se implementó usando Node.js y Express en
+      el backend, EJS para renderizado de vistas, MySQL como motor de persistencia y Chart.js para visualización. Como
+      validación, se aplicó una encuesta corta y una prueba de tarea (registro de movimiento y lectura de resumen) para medir
+      satisfacción y tiempo de uso. El prototipo es funcional y evaluable, y puede ejecutarse localmente.
+    </p>
+
+    <h2>3) Mapa conceptual / matriz de solución</h2>
+    <table>
+      <tr>
+        <th>Entradas</th>
+        <th>Procesos</th>
+        <th>Salidas</th>
+      </tr>
+      <tr>
+        <td>
+          <ul>
+            <li>Registro/Login: nombre, email, contraseña</li>
+            <li>Ingresos: monto, fecha, descripción</li>
+            <li>Gastos: monto, fecha, categoría, descripción</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li>Autenticación y sesiones</li>
+            <li>Validación de formularios</li>
+            <li>Persistencia en MySQL</li>
+            <li>Agregaciones (SUM) por usuario</li>
+            <li>Construcción de reportes (dashboard)</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li>Totales: ingresos, gastos, ahorro</li>
+            <li>Gráfica (Ingresos vs Gastos)</li>
+            <li>Tabla de últimos movimientos</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+
+    <p><strong>Actores:</strong> Usuario · Sistema Web · Base de datos</p>
+    <p><strong>Tecnologías:</strong> Node.js · Express · EJS · MySQL · Chart.js</p>
+
+    <h2>4) Capturas del DEMO funcional (mínimo 3)</h2>
+    <p class="small muted">Reemplaza cada recuadro por una captura (pega imagen en Word/Docs o inserta en esta plantilla si la editas allí).</p>
+
+    <div class="box">
+      <p><strong>Captura 1 — Registro/Login</strong></p>
+      <div class="imgph">Pega aquí la captura</div>
+      <p class="small muted">Subtítulo: creación de cuenta e inicio de sesión.</p>
+    </div>
+
+    <div class="box">
+      <p><strong>Captura 2 — Registro de gastos</strong></p>
+      <div class="imgph">Pega aquí la captura</div>
+      <p class="small muted">Subtítulo: formulario + historial de gastos.</p>
+    </div>
+
+    <div class="box">
+      <p><strong>Captura 3 — Dashboard/reportes</strong></p>
+      <div class="imgph">Pega aquí la captura</div>
+      <p class="small muted">Subtítulo: totales, ahorro, gráfica y tabla resumen.</p>
+    </div>
+
+    <h2>5) Enlace al video demostrativo (máx. 5 minutos)</h2>
+    <p><strong>URL:</strong> _______________________________</p>
+
+    <h2>6) Técnica de innovación aplicada (máx. 1 página)</h2>
+    <p><strong>Design Thinking (resumen):</strong></p>
+    <ul>
+      <li><strong>Empatizar:</strong> usuarios no registran gastos por falta de tiempo y complejidad.</li>
+      <li><strong>Definir:</strong> se requiere un MVP simple con registro + reportes claros.</li>
+      <li><strong>Idear:</strong> módulos priorizados: autenticación, ingresos, gastos, dashboard.</li>
+      <li><strong>Prototipar:</strong> aplicación web funcional en Node/Express + MySQL.</li>
+      <li><strong>Testear:</strong> encuesta y prueba de tarea para evaluar variable seleccionada.</li>
+    </ul>
+
+    <h2>7) Matriz de evaluación automatizada (tabla dentro del PDF)</h2>
+    <table>
+      <tr>
+        <th>Variable</th>
+        <th>Indicador</th>
+        <th>Método de medición</th>
+        <th>Resultado esperado</th>
+        <th>Resultado obtenido</th>
+      </tr>
+      <tr>
+        <td>Usabilidad del DEMO</td>
+        <td>Satisfacción promedio (1–5)</td>
+        <td>Encuesta breve posterior a la prueba</td>
+        <td>≥ 4.0/5</td>
+        <td>____</td>
+      </tr>
+      <tr>
+        <td>Eficiencia de registro</td>
+        <td>Tiempo promedio para registrar un gasto</td>
+        <td>Observación / cronómetro</td>
+        <td>≤ 45 s</td>
+        <td>____</td>
+      </tr>
+      <tr>
+        <td>Claridad del reporte</td>
+        <td>% usuarios que entiende su ahorro</td>
+        <td>Encuesta (pregunta cerrada)</td>
+        <td>≥ 80%</td>
+        <td>____</td>
+      </tr>
+    </table>
+
+    <h2>8) Conclusiones</h2>
+    <ul>
+      <li>El prototipo permite registrar y gestionar información financiera personal de forma simple.</li>
+      <li>El dashboard mejora la comprensión de ingresos, gastos y ahorro.</li>
+      <li>Próximos pasos: metas de ahorro, alertas por categoría, exportación y reportes por periodo.</li>
+    </ul>
+  </body>
+</html>

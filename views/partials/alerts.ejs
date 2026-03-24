@@ -1,0 +1,19 @@
+<% if (errors && errors.length) { %>
+  <div class="alert alert-error">
+    <ul>
+      <% errors.forEach(function(message) { %>
+        <li><%= message %></li>
+      <% }); %>
+    </ul>
+  </div>
+<% } %>
+
+<% if (success && success.length) { %>
+  <div class="alert alert-success">
+    <ul>
+      <% success.forEach(function(message) { %>
+        <li><%= message %></li>
+      <% }); %>
+    </ul>
+  </div>
+<% } %>

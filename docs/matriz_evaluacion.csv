@@ -1,0 +1,4 @@
+Variable,Indicador,Método de medición,Resultado esperado,Resultado obtenido
+"Usabilidad del DEMO","Satisfacción promedio (1–5)","Encuesta breve posterior a la prueba","≥ 4.0/5","4.4/5 (simulado, n=5)"
+"Eficiencia de registro","Tiempo promedio para registrar un gasto (segundos)","Observación / cronómetro","≤ 45 s","38 s (simulado, n=5)"
+"Claridad del reporte","% de usuarios que identifica su ahorro correctamente","Encuesta (pregunta cerrada)","≥ 80%","80% (simulado, n=5)"

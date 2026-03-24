@@ -1,0 +1,48 @@
+CONTROLGASTOS — GUÍA RÁPIDA PARA DOCENTE
+
+Este proyecto puede ejecutarse con Docker (recomendado) o en modo local.
+
+============================================================
+OPCIÓN A (RECOMENDADA): EJECUTAR CON DOCKER
+============================================================
+Requisito:
+- Tener Docker Desktop instalado y EN EJECUCIÓN.
+
+Pasos:
+1) Abrir una terminal en la carpeta del proyecto (donde está docker-compose.yml)
+2) Ejecutar:
+   docker compose up --build
+3) Esperar 1–2 min la primera vez (MySQL crea/importa la BD desde database.sql)
+4) Abrir en el navegador:
+   http://localhost:3000
+
+Detener:
+- docker compose down
+
+Reiniciar desde cero (borra datos):
+- docker compose down -v
+
+Si su Docker es antiguo y el comando anterior falla, probar:
+- docker-compose up --build
+
+============================================================
+OPCIÓN B: EJECUTAR SIN DOCKER (MODO LOCAL)
+============================================================
+Requisitos:
+- Node.js 18+ (en Windows sirve 20+)
+- MySQL 8 (o compatible)
+
+Pasos (resumen):
+1) Crear la BD y tablas ejecutando database.sql en MySQL
+2) Crear un .env basado en .env.example y ajustar credenciales
+3) Instalar dependencias:
+   npm ci
+4) Compilar CSS:
+   npm run build:css
+5) Iniciar:
+   npm start
+6) Abrir:
+   http://localhost:3000
+
+Documentación detallada de entrega:
+- docs/ENTREGA_ACA3.md

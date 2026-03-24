@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Control de Gastos</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+    <main class="container">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Panel de control</p>
+          <h1>Resumen financiero</h1>
+          <p class="text-muted">Monitoree ingresos, gastos y ahorro en tiempo real.</p>
+        </div>
+        <a href="/ingresos" class="btn btn-primary">Registrar movimiento</a>
+      </header>
+
+      <%- include('partials/alerts') %>
+
+      <section class="grid grid-3">
+        <article class="card highlight">
+          <p>Total de ingresos</p>
+          <h2>$ <%= totalIngresos %></h2>
+        </article>
+        <article class="card highlight warning">
+          <p>Total de gastos</p>
+          <h2>$ <%= totalGastos %></h2>
+        </article>
+        <article class="card highlight success">
+          <p>Ahorro automático</p>
+          <h2>$ <%= ahorro %></h2>
+        </article>
+      </section>
+
+      <section class="grid grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3>Comportamiento global</h3>
+            <span class="text-muted">Datos agregados</span>
+          </div>
+          <canvas id="financeChart" data-chart='<%- chartData %>'></canvas>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <h3>Tabla resumen</h3>
+            <span class="text-muted">Últimos movimientos</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Detalle</th>
+                  <th>Monto</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (tablaResumen.length === 0) { %>
+                  <tr>
+                    <td colspan="4">Sin registros recientes.</td>
+                  </tr>
+                <% } %>
+                <% tablaResumen.forEach(function(item) { %>
+                  <tr>
+                    <td><span class="tag <%= item.tipo === 'Ingreso' ? 'tag-success' : 'tag-warning' %>"><%= item.tipo %></span></td>
+                    <td><%= item.descripcion || 'Sin descripción' %></td>
+                    <td>$ <%= Number(item.monto).toFixed(2) %></td>
+                    <td><%= new Date(item.fecha).toLocaleDateString('es-ES') %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/dashboard.js" defer></script>
+  </body>
+</html>

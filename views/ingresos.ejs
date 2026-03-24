@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Control de Gastos</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+    <main class="container">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Gestión de ingresos</p>
+          <h1>Registrar ingresos</h1>
+          <p class="text-muted">Capture los recursos que entran a su presupuesto.</p>
+        </div>
+        <a href="/dashboard" class="btn btn-secondary">Volver al dashboard</a>
+      </header>
+
+      <%- include('partials/alerts') %>
+
+      <section class="grid grid-2">
+        <article class="card">
+          <h3>Nuevo ingreso</h3>
+          <form action="/ingresos" method="POST" class="form-grid">
+            <label for="monto">Monto</label>
+            <input type="number" step="0.01" min="0" name="monto" id="monto" required />
+
+            <label for="descripcion">Descripción</label>
+            <input type="text" name="descripcion" id="descripcion" placeholder="Salario, beca, comisión" />
+
+            <label for="fecha">Fecha</label>
+            <input type="date" name="fecha" id="fecha" required />
+
+            <button type="submit" class="btn btn-primary">Guardar ingreso</button>
+          </form>
+        </article>
+        <article class="card">
+          <h3>Historial</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Monto</th>
+                  <th>Descripción</th>
+                  <th>Fecha</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (ingresos.length === 0) { %>
+                  <tr>
+                    <td colspan="4">Sin registros.</td>
+                  </tr>
+                <% } %>
+                <% ingresos.forEach(function(ingreso) { %>
+                  <tr>
+                    <td>$ <%= Number(ingreso.monto).toFixed(2) %></td>
+                    <td><%= ingreso.descripcion %></td>
+                    <td><%= new Date(ingreso.fecha).toLocaleDateString('es-ES') %></td>
+                    <td>
+                      <form action="/ingresos/<%= ingreso.id %>/delete" method="POST">
+                        <button type="submit" class="btn btn-link">Eliminar</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
